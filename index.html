@@ -100,23 +100,22 @@
         // else{
         //     console.log("소수아닙니다.");
         // }
-        inputElem.addEventListener("keydown", event => {
-            if(event.code=='Enter'){
-                const inputValue = inputElem.value;
-                let answer=0;
-                for(let i=1; i<=inputValue; i++){
-                    if(inputValue%i==0){
-                        answer++;
-                    }
-                }
-                if(answer==2){
-            
-                   answerElem.innerHTML="소수 입니다.";
-                }
-                else{
-                   answerElem.innerHTML="소수가 아닙니다.";
+        inputElem.addEventListener("keyup", event => {
+            const inputValue = inputElem.value;
+            let answer=0;
+            for(let i=1; i<=inputValue; i++){
+                if(inputValue%i==0){
+                    answer++;
                 }
             }
+            if(answer==2){
+        
+                answerElem.innerHTML="소수 입니다.";
+            }
+            else{
+                answerElem.innerHTML="소수가 아닙니다.";
+            }
+        
         })
     </script>
 </body>
